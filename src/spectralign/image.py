@@ -390,7 +390,7 @@ class Image(np.ndarray):
         See also `extractstraightwindow`.
 
         """
-        return Image(funcs.roi(self, rect))
+        return Image(funcs.extractROI(self, rect))
     
         
     def transformedwindow(self, xy: ArrayLike = None,
