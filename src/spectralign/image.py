@@ -166,8 +166,8 @@ class Image(np.ndarray):
         PERC specifies what percentage of pixels become white or black.
         """
         N = self.size
-        ilo = int(.01*stretch*N)
-        ihi = int((1-.01*stretch)*N)
+        ilo = int(.01*percent*N)
+        ihi = int((1-.01*percent)*N)
         vlo = np.partition(self.flatten(), ilo)[ilo]
         vhi = np.partition(self.flatten(), ihi)[ihi]
         nrm = np.array([1/(vhi-vlo)], dtype=np.float32)
