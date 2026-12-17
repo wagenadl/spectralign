@@ -63,6 +63,8 @@ def _imgcopy(dst, src, x0, y0, w, h):
         y0 = 0
     else:
         sy0 = 0
+    w = min(w, dst.shape[1] - x0)
+    h = min(h, dst.shape[0] - y0)
     if w>0 and h>0:
         dst[y0:y0+h, x0:x0+w] = src[sy0:sy0+h, sx0:sx0+w]
     
@@ -133,7 +135,7 @@ class Renderer:
         self.rect = [0, 0, self.size[0], self.size[1]]
 
         if clip and type(clip) == bool:
-            pmin, pmax = self._findintersection()
+            self.pmin, self.pmax = self._findintersection()
             self.size = np.ceil(self.pmax - self.pmin).astype(int)      
             self.shifter = Affine.translator(-self.pmin)
             self.rect = [0, 0, self.size[0], self.size[1]]
@@ -160,7 +162,7 @@ class Renderer:
     def _rigidintersection(self):
         pmin = self.pmin + 0
         pmax = self.pmax + 0
-        for t, p in pos.items():
+        for t, p in self.pos.items():
             for d, x in enumerate(p):
                 pmin[d] = max(pmin[d], x)
                 pmax[d] = min(pmax[d], x + self.imgsizes[t][d])
